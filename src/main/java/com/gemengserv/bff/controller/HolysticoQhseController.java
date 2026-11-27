@@ -839,6 +839,22 @@ public class HolysticoQhseController {
         return holysticoQhseService.getDataForRFIReport(userId, token, crfiId, webCall);
     }
 
+    @RequestMapping(value = "/qc/crfiChecklistReport", method = RequestMethod.GET)
+    public ResponseEntity<byte[]> crfiChecklistReport(@RequestParam(value = "user_id") int userId,
+                                                      @RequestParam(value = "token") String token,
+                                                      @RequestParam(value = "crfiId", required = true) int crfiId,
+                                                      @RequestParam(value = "webCall", defaultValue = "false", required = false) boolean webCall) {
+        return holysticoQhseService.crfiChecklistReport(userId, token, crfiId, webCall);
+    }
+
+    @RequestMapping(value = "/qc/crfiCoverPageReport", method = RequestMethod.GET)
+    public ResponseEntity<byte[]> crfiCoverPageReport(@RequestParam(value = "user_id") int userId,
+                                                      @RequestParam(value = "token") String token,
+                                                      @RequestParam(value = "crfiId", required = true) int crfiId,
+                                                      @RequestParam(value = "webCall", defaultValue = "false", required = false) boolean webCall) {
+        return holysticoQhseService.crfiCoverPageReport(userId, token, crfiId, webCall);
+    }
+
     @RequestMapping(value = "/qc/filter/crfi", method = RequestMethod.POST)
     public ResponseEntity<Object> getCRFIFilter(@RequestHeader(value = "userId") int userId,
                                                @RequestHeader(value = "token") String token,

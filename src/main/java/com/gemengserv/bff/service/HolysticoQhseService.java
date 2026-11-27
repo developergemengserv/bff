@@ -634,6 +634,18 @@ public interface HolysticoQhseService {
                                                @RequestParam(value = "crfiId", required = true) int crfiId,
                                                @RequestParam(value = "webCall", defaultValue = "false", required = false) boolean webCall);
 
+    @RequestMapping(value = "/qc/crfiChecklistReport", method = RequestMethod.GET)
+    public ResponseEntity<byte[]> crfiChecklistReport(@RequestParam(value = "user_id") int userId,
+                                                      @RequestParam(value = "token") String token,
+                                                      @RequestParam(value = "crfiId", required = true) int crfiId,
+                                                      @RequestParam(value = "webCall", defaultValue = "false", required = false) boolean webCall);
+
+
+    @RequestMapping(value = "/qc/crfiCoverPageReport", method = RequestMethod.GET)
+    public ResponseEntity<byte[]> crfiCoverPageReport(@RequestParam(value = "user_id") int userId,
+                                                      @RequestParam(value = "token") String token,
+                                                      @RequestParam(value = "crfiId", required = true) int crfiId,
+                                                      @RequestParam(value = "webCall", defaultValue = "false", required = false) boolean webCall);
 
     @RequestMapping(value = "/qc/filter/crfi", method = RequestMethod.POST)
     ResponseEntity<Object> getCRFIFilter(@RequestHeader(value = "userId") int userId,
