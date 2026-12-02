@@ -28,6 +28,14 @@ public class StructuralAuditController
 
     // Location Master Controller
 
+    @RequestMapping(value = "/addLocations", consumes = "multipart/form-data", method = RequestMethod.POST)
+    String addLocations(@RequestParam(value = "userId") int userId,
+                        @RequestPart(value = "file") MultipartFile file,
+                        @RequestParam(value = "projectId") int projectId)
+    {
+        return structuralAuditService.addLocations(userId, file, projectId);
+    }
+
     @GetMapping("/locations/{projectId}")
     public List<Object> getLocations(@PathVariable(value = "projectId") int projectId)
     {
