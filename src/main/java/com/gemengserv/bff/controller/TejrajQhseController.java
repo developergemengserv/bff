@@ -89,6 +89,16 @@ public class TejrajQhseController {
         return tejrajQhseService.editActivityCheckpoint(userId, token, activityCheckpointRequest);
     }
 
+    @RequestMapping(value = "/fetchUserMapping", method = RequestMethod.GET)
+    public ResponseEntity<Object> fetchUserMapping(
+            @RequestHeader(value = "userId") int userId,
+            @RequestHeader(value = "token") String token,
+            @RequestParam(value = "user_id") int user_id,
+            @RequestParam(value = "project_id") int project_id)
+    {
+        return tejrajQhseService.fetchUserMapping(userId, token, user_id, project_id);
+    }
+
     //    ActivityTypeOfWorkMappingController
     @GetMapping(value = "/rest/v1/activityTypeOfWork", produces = "application/json")
     public ResponseEntity<Object> getActivityTypeOfWorkMapping(@RequestHeader("user_id") int userId,

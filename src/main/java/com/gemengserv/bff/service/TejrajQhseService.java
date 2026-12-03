@@ -71,6 +71,13 @@ public interface TejrajQhseService {
     String addLocations(@RequestParam(value = "userId") int userId,
                         @RequestPart(value = "file") MultipartFile file);
 
+    @RequestMapping(value = "/fetchUserMapping", method = RequestMethod.GET)
+    ResponseEntity<Object> fetchUserMapping(
+            @RequestHeader(value = "userId") int userId,
+            @RequestHeader(value = "token") String token,
+            @RequestParam(value = "user_id") int user_id,
+            @RequestParam(value = "project_id") int project_id);
+
     @GetMapping(value = "activityUnitMapping")
     List<Object> getAllActivityUnitMapping();
 
