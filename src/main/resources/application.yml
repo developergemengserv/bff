@@ -64,6 +64,8 @@ springdoc:
         url: /notandasadmin/v3/api-docs
       - name: "Snagging ADMIN"
         url: /snaggingadmin/v3/api-docs
+      - name: "GH QHSE"
+        url: /ghqhsebe/v3/api-docs
 app-routes:
   routes:
     tejraj: "8081"
@@ -81,7 +83,7 @@ app-routes:
     raymondsafety: "8093"
     indospacesafety: "8094"
     groundholdingsafety: "8095"
-    groundholding: "8096"
+    ghqhsebe: "8096"
     snagging: "8097"
     structuralaudit: "8098"
     lvm: "8099"

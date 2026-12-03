@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 
-@FeignClient(name = "ghqhsebe", url = "http://localhost:8111", configuration = FeignConfig.class)
+@FeignClient(name = "ghqhsebe", url = "http://localhost:8096", configuration = FeignConfig.class)
 public interface GHQhseService {
 
     @RequestMapping(value = "/rest/v1/activity/master", method = RequestMethod.GET)
