@@ -203,7 +203,7 @@ public interface HolysticoQhseService {
 
     @GetMapping(value = "/vendor")
     public ResponseEntity<Object> getVendors(@RequestHeader(value = "userId") Integer userId,
-                                                   @RequestHeader(value = "token") String token);
+                                             @RequestHeader(value = "token") String token);
 
     @PostMapping(value = "/safety/obs/find")
     ResponseEntity<Object> findSafetyObservation(
@@ -649,8 +649,8 @@ public interface HolysticoQhseService {
 
     @RequestMapping(value = "/qc/filter/crfi", method = RequestMethod.POST)
     ResponseEntity<Object> getCRFIFilter(@RequestHeader(value = "userId") int userId,
-                                        @RequestHeader(value = "token") String token,
-                                        @RequestBody Object filterCrfiRequest);
+                                         @RequestHeader(value = "token") String token,
+                                         @RequestBody Object filterCrfiRequest);
 
     // QC OBS API
 
@@ -686,8 +686,8 @@ public interface HolysticoQhseService {
 
     @RequestMapping(value = "/qc/filter/obs", method = RequestMethod.POST)
     public ResponseEntity<Object> getObsFilter(@RequestHeader(value = "userId") int userId,
-                                                      @RequestHeader(value = "token") String token,
-                                                      @RequestBody Object filterObsRequest);
+                                               @RequestHeader(value = "token") String token,
+                                               @RequestBody Object filterObsRequest);
 
     @RequestMapping(value = "/qcStages", method = RequestMethod.GET)
     public ResponseEntity<Map<String, Object>> getAll();
@@ -1007,7 +1007,7 @@ public interface HolysticoQhseService {
 
     @RequestMapping(value = "/user/details", method = RequestMethod.GET)
     public ResponseEntity<Object> getUserDetails(@RequestParam("user_id") int user_id,
-                                              @RequestParam("token") String token);
+                                                 @RequestParam("token") String token);
 
     @RequestMapping(value = "/qc/mrfi/materialMaster", method = RequestMethod.GET)
     public ResponseEntity<Object> getMaterialMaster(@RequestHeader(value = "userId") Integer userId,
@@ -1016,11 +1016,21 @@ public interface HolysticoQhseService {
 
     @RequestMapping(value = "/qc/mrfi/materialTypeMaster", method = RequestMethod.GET)
     public ResponseEntity<Object> getMaterialTypeMaster(@RequestHeader(value = "userId") Integer userId,
-                                                    @RequestHeader(value = "token") String token);
+                                                        @RequestHeader(value = "token") String token);
 
     @RequestMapping(value = "/qc/mrfiPdfReport", method = RequestMethod.GET)
     public ResponseEntity<byte[]> getDataForMrfiPdfReport(@RequestHeader(value = "userId") int userId,
                                                           @RequestHeader(value = "token") String token,
                                                           @RequestParam(value = "mrfiId", required = true) int mrfiId,
                                                           @RequestParam(value = "webCall", defaultValue = "false", required = false) boolean webCall);
+
+    @RequestMapping(value = "/qc/concretePour", method = RequestMethod.POST)
+    ResponseEntity<Object> createConcretePour(@RequestHeader(value = "userId") Integer userId,
+                                              @RequestHeader(value = "token") String token,
+                                              @RequestBody Object concretePourRequest);
+
+    @RequestMapping(value = "/qc/concretePour/transactions", method = RequestMethod.POST)
+    public ResponseEntity<Object> createConcretePourTransactions(@RequestHeader(value = "userId") Integer userId,
+                                                                 @RequestHeader(value = "token") String token,
+                                                                 @RequestBody Object transactionRequest);
 }

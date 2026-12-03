@@ -273,7 +273,7 @@ public class HolysticoQhseController {
 
     @GetMapping(value = "/vendor")
     public ResponseEntity<Object> getVendors(@RequestHeader(value = "userId") Integer userId,
-                                                         @RequestHeader(value = "token") String token) {
+                                             @RequestHeader(value = "token") String token) {
         return holysticoQhseService.getVendors(userId, token);
     }
 
@@ -652,7 +652,7 @@ public class HolysticoQhseController {
     @GetMapping(value = "/getEmergencyHelpline")
     public ResponseEntity<List<Object>> getAllEmergencyHelpLine(@RequestHeader(value = "userId") Integer userId,
                                                                 @RequestHeader(value = "token") String token,
-                                                                @RequestParam(value = "projectId") int projectId){
+                                                                @RequestParam(value = "projectId") int projectId) {
         return holysticoQhseService.getAllEmergencyHelpLine(userId, token, projectId);
     }
 
@@ -857,8 +857,8 @@ public class HolysticoQhseController {
 
     @RequestMapping(value = "/qc/filter/crfi", method = RequestMethod.POST)
     public ResponseEntity<Object> getCRFIFilter(@RequestHeader(value = "userId") int userId,
-                                               @RequestHeader(value = "token") String token,
-                                               @RequestBody Object filterCrfiRequest) {
+                                                @RequestHeader(value = "token") String token,
+                                                @RequestBody Object filterCrfiRequest) {
         return holysticoQhseService.getCRFIFilter(userId, token, filterCrfiRequest);
     }
 
@@ -904,9 +904,8 @@ public class HolysticoQhseController {
 
     @RequestMapping(value = "/qc/filter/obs", method = RequestMethod.POST)
     public ResponseEntity<Object> getObsFilter(@RequestHeader(value = "userId") int userId,
-                                                      @RequestHeader(value = "token") String token,
-                                                      @RequestBody Object filterObsRequest)
-    {
+                                               @RequestHeader(value = "token") String token,
+                                               @RequestBody Object filterObsRequest) {
         return holysticoQhseService.getObsFilter(userId, token, filterObsRequest);
     }
 
@@ -1296,16 +1295,14 @@ public class HolysticoQhseController {
     @RequestMapping(value = "/uploadEquipmentChecklist", consumes = "multipart/form-data", method = RequestMethod.POST)
     @ResponseBody // Make sure this is present if you aren't using @RestController
     public Map<String, Object> uploadEquipmentChecklist(@RequestParam(value = "userId") int userId,
-                                                        @RequestPart(value = "file") MultipartFile file)
-    {
+                                                        @RequestPart(value = "file") MultipartFile file) {
         return holysticoQhseService.uploadEquipmentChecklist(userId, file);
     }
 
     @RequestMapping(value = "/uploadHazardChecklist", consumes = "multipart/form-data", method = RequestMethod.POST)
     @ResponseBody // Make sure this is present if you aren't using @RestController
     public Map<String, Object> uploadHazardChecklist(@RequestParam(value = "userId") int userId,
-                                                     @RequestPart(value = "file") MultipartFile file)
-    {
+                                                     @RequestPart(value = "file") MultipartFile file) {
         return holysticoQhseService.uploadHazardChecklist(userId, file);
     }
 
@@ -1313,8 +1310,7 @@ public class HolysticoQhseController {
     public ResponseEntity<Object> createMrfi(
             @RequestHeader(value = "userId") Integer userId,
             @RequestHeader(value = "token") String token,
-            @RequestBody Object mrfiRequest)
-    {
+            @RequestBody Object mrfiRequest) {
         return holysticoQhseService.createMrfi(userId, token, mrfiRequest);
     }
 
@@ -1324,15 +1320,13 @@ public class HolysticoQhseController {
                                           @RequestParam(value = "companyId", required = false, defaultValue = "0") long companyId,
                                           @RequestParam(value = "projectId") int projectId,
                                           @RequestParam(value = "pageNum", defaultValue = "1") int pageNum,
-                                          @RequestParam(value = "pageSize", defaultValue = "100") int pageSize)
-    {
+                                          @RequestParam(value = "pageSize", defaultValue = "100") int pageSize) {
         return holysticoQhseService.getMrfi(userId, token, companyId, projectId, pageNum, pageSize);
     }
 
     @RequestMapping(value = "/qc/mrfi/checklist", method = RequestMethod.GET)
     public ResponseEntity<List<Object>> getMrfiChecklist(@RequestHeader(value = "userId") Integer userId,
-                                                         @RequestHeader(value = "token") String token)
-    {
+                                                         @RequestHeader(value = "token") String token) {
         return holysticoQhseService.getMrfiChecklist(userId, token);
     }
 
@@ -1340,39 +1334,34 @@ public class HolysticoQhseController {
     public ResponseEntity<Object> getMrfiDetails(
             @RequestHeader(value = "userId") Integer userId,
             @RequestHeader(value = "token") String token,
-            @RequestParam(value = "mrfiId") long mrfiId)
-    {
+            @RequestParam(value = "mrfiId") long mrfiId) {
         return holysticoQhseService.getMrfiDetails(userId, token, mrfiId);
     }
 
     @RequestMapping(value = "/qc/mrfi", method = RequestMethod.PUT)
     public ResponseEntity<Object> updateMrfi(@RequestHeader(value = "userId") int userId,
                                              @RequestHeader(value = "token") String token,
-                                             @RequestBody Object mrfiUpdateRequest)
-    {
+                                             @RequestBody Object mrfiUpdateRequest) {
         return holysticoQhseService.updateMrfi(userId, token, mrfiUpdateRequest);
     }
 
     @RequestMapping(value = "/user/details", method = RequestMethod.GET)
     public ResponseEntity<Object> getUserDetails(@RequestParam("user_id") int user_id,
-                                         @RequestParam("token") String token)
-    {
-        return holysticoQhseService.getUserDetails(user_id,token);
+                                                 @RequestParam("token") String token) {
+        return holysticoQhseService.getUserDetails(user_id, token);
     }
 
     @RequestMapping(value = "/qc/mrfi/materialMaster", method = RequestMethod.GET)
     public ResponseEntity<Object> getMaterialMaster(@RequestHeader(value = "userId") Integer userId,
                                                     @RequestHeader(value = "token") String token,
-                                                    @RequestHeader(value = "materialTypeId", required = false, defaultValue = "0") int materialTypeId)
-    {
-        return holysticoQhseService.getMaterialMaster(userId,token,materialTypeId);
+                                                    @RequestHeader(value = "materialTypeId", required = false, defaultValue = "0") int materialTypeId) {
+        return holysticoQhseService.getMaterialMaster(userId, token, materialTypeId);
     }
 
     @RequestMapping(value = "/qc/mrfi/materialTypeMaster", method = RequestMethod.GET)
     public ResponseEntity<Object> getMaterialTypeMaster(@RequestHeader(value = "userId") Integer userId,
-                                                    @RequestHeader(value = "token") String token)
-    {
-        return holysticoQhseService.getMaterialTypeMaster(userId,token);
+                                                        @RequestHeader(value = "token") String token) {
+        return holysticoQhseService.getMaterialTypeMaster(userId, token);
     }
 
     @RequestMapping(value = "/qc/mrfiPdfReport", method = RequestMethod.GET)
@@ -1382,4 +1371,19 @@ public class HolysticoQhseController {
                                                           @RequestParam(value = "webCall", defaultValue = "false", required = false) boolean webCall) {
         return holysticoQhseService.getDataForMrfiPdfReport(userId, token, mrfiId, webCall);
     }
+
+    @RequestMapping(value = "/qc/concretePour", method = RequestMethod.POST)
+    public ResponseEntity<Object> createConcretePour(@RequestHeader(value = "userId") Integer userId,
+                                                     @RequestHeader(value = "token") String token,
+                                                     @RequestBody Object concretePourRequest) {
+        return holysticoQhseService.createConcretePour(userId, token, concretePourRequest);
+    }
+
+    @RequestMapping(value = "/qc/concretePour/transactions", method = RequestMethod.POST)
+    public ResponseEntity<Object> createConcretePourTransactions(@RequestHeader(value = "userId") Integer userId,
+                                                                 @RequestHeader(value = "token") String token,
+                                                                 @RequestBody Object transactionRequest) {
+        return holysticoQhseService.createConcretePourTransactions(userId, token, transactionRequest);
+    }
 }
+
