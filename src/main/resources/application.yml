@@ -98,6 +98,7 @@ app-routes:
     holysticoadmin: "8108"
     notandasadmin: "8109"
     snaggingadmin: "8110"
+    groundholding: "8111"
 
 app:
   cors:
