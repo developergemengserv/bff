@@ -1385,5 +1385,29 @@ public class HolysticoQhseController {
                                                                  @RequestBody Object transactionRequest) {
         return holysticoQhseService.createConcretePourTransactions(userId, token, transactionRequest);
     }
+
+    @RequestMapping(value = "/qc/filter/concretePour", method = RequestMethod.POST)
+    public ResponseEntity<Object> getConcretePourFilter(@RequestHeader(value = "userId") int userId,
+                                                                        @RequestHeader(value = "token") String token,
+                                                                        @RequestBody Object cpFilterRequest) {
+        return holysticoQhseService.getConcretePourFilter(userId, token, cpFilterRequest);
+    }
+
+    @RequestMapping(value = "/qc/concretePour/transactions", method = RequestMethod.GET)
+    public ResponseEntity<Object> getConcretePourTransactions(@RequestHeader(value = "userId") int userId,
+                                                                                         @RequestHeader(value = "token") String token,
+                                                                                         @RequestParam(value = "concrete_pour_id") int concretePourId) {
+        return holysticoQhseService.getConcretePourTransactions(userId, token, concretePourId);
+    }
+
+    @RequestMapping(value = "/qc/concretePourReport", method = RequestMethod.GET)
+    public ResponseEntity<byte[]> getDataForConcretePourReport(@RequestHeader(value = "userId") int userId,
+                                                          @RequestHeader(value = "token") String token,
+                                                          @RequestParam(value = "concretePourId", required = true) int concretePourId,
+                                                          @RequestParam(value = "webCall", defaultValue = "false", required = false) boolean webCall) {
+        return holysticoQhseService.getDataForConcretePourReport(userId, token, concretePourId, webCall);
+    }
+
+
 }
 
