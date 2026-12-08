@@ -78,6 +78,12 @@ public interface TejrajQhseService {
             @RequestParam(value = "user_id") int user_id,
             @RequestParam(value = "project_id") int project_id);
 
+    @PostMapping(value = "/updateUserMapping")
+    ResponseEntity<Object> updateUserMapping(
+            @RequestHeader(value = "userId") int userId,
+            @RequestHeader(value = "token") String token,
+            @RequestBody Object request);
+
     @GetMapping(value = "activityUnitMapping")
     List<Object> getAllActivityUnitMapping();
 

@@ -99,6 +99,15 @@ public class TejrajQhseController {
         return tejrajQhseService.fetchUserMapping(userId, token, user_id, project_id);
     }
 
+    @PostMapping(value = "/updateUserMapping")
+    public ResponseEntity<Object> updateUserMapping(
+            @RequestHeader(value = "userId") int userId,
+            @RequestHeader(value = "token") String token,
+            @RequestBody Object request)
+    {
+        return tejrajQhseService.updateUserMapping(userId, token, request);
+    }
+
     //    ActivityTypeOfWorkMappingController
     @GetMapping(value = "/rest/v1/activityTypeOfWork", produces = "application/json")
     public ResponseEntity<Object> getActivityTypeOfWorkMapping(@RequestHeader("user_id") int userId,
