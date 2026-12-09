@@ -129,6 +129,9 @@ public interface LvmService
     @RequestMapping(value = "/getDepartmentMaster", method = RequestMethod.GET)
     ResponseEntity<List<Object>> getDepartmentMaster();
 
+    @RequestMapping(value = "/getDepartmentMaster/V2", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getDepartmentMasterV2();
+
     @RequestMapping(value = "/getDepartmentsForProjectCreation", method = RequestMethod.GET)
     ResponseEntity<List<Object>> getDepartmentsForProjectCreation();
 
@@ -352,6 +355,11 @@ public interface LvmService
     ResponseEntity<List<Object>> getUsers(@RequestParam(value = "departmentId", required = false, defaultValue = "0") int departmentId,
                                                  @RequestParam(value = "userId", required = false, defaultValue = "0") int userId,
                                                  @RequestParam(value = "active", required = false, defaultValue = "1") int active);
+
+    @RequestMapping(value = "/getUsers/V2", method = RequestMethod.GET)
+    ResponseEntity<List<Object>> getUsersV2(@RequestParam(value = "departmentId", required = false, defaultValue = "0") int departmentId,
+                                                   @RequestParam(value = "userId", required = false, defaultValue = "0") int userId,
+                                                   @RequestParam(value = "active", required = false, defaultValue = "1") int active);
 
     @RequestMapping(value = "/userLogout", method = RequestMethod.GET)
     ResponseEntity<Object> userLogout(@RequestParam("userId") int userId, @RequestParam("platform") String platform);
