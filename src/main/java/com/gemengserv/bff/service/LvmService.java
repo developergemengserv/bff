@@ -207,6 +207,10 @@ public interface LvmService
     ResponseEntity<List<Object>> getProjects(@RequestParam(value = "department_id", required = false, defaultValue = "0") int departmentId,
                                              @RequestParam(value = "project_id", required = false, defaultValue = "0") int projectId);
 
+    @RequestMapping(value = "/getProjects/V2", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getProjectsBySPV2(@RequestParam(value = "department_id", required = false, defaultValue = "0") int departmentId,
+                                                          @RequestParam(value = "project_id", required = false, defaultValue = "0") int projectId);
+
     @RequestMapping(value = "/getProjects", method = RequestMethod.GET)
     ResponseEntity<List<Object>> getProjectsBySP(@RequestParam(value = "department_id", required = false, defaultValue = "0") int departmentId,
                                                  @RequestParam(value = "project_id", required = false, defaultValue = "0") int projectId);
@@ -285,6 +289,9 @@ public interface LvmService
 
     @RequestMapping(value = "/getProjectsByDepartmentIdsForReport", method = RequestMethod.GET)
     ResponseEntity<List<Object>> getProjectsByDepartmentIdsForReport(@RequestParam(value = "departmentIds") List<Long> departmentIds);
+
+    @RequestMapping(value = "/getProjectsByDepartmentIdsForReport/V2", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getProjectsByDepartmentIdsForReportV2(@RequestParam(value = "departmentIds") List<Long> departmentIds);
 
     @RequestMapping(value = "/generateWeeklyTimesheetSummaryReports", method = RequestMethod.GET)
     ResponseEntity<Object> generateWeeklyTimesheetSummaryReports();
