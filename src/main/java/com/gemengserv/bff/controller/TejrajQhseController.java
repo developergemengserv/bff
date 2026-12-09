@@ -46,6 +46,14 @@ public class TejrajQhseController {
         return tejrajQhseService.getActivities();
     }
 
+    @GetMapping(value = "/getActivityChecklist")
+    public ResponseEntity<List<Object>> getActivityChecklist(@RequestHeader(value = "userId") Integer userId,
+                                                             @RequestHeader(value = "token") String token,
+                                                             @RequestParam(value = "activityCode") String code)
+    {
+        return tejrajQhseService.getActivityChecklist(userId, token, code);
+    }
+
     @RequestMapping(value = "/addActivities", consumes = "multipart/form-data", method = RequestMethod.POST)
     public String addActivities(@RequestPart(value = "file") MultipartFile file,
                                 @RequestParam(value = "userId") int userId) {
@@ -70,6 +78,34 @@ public class TejrajQhseController {
                                                @RequestHeader(value = "token") String token,
                                                @RequestBody Object activityRequest) {
         return tejrajQhseService.editActivity(userId, token, activityRequest);
+    }
+
+    @PostMapping("/editActivityCheckpoint")
+    public ResponseEntity<Object> editActivityCheckpoint(
+            @RequestHeader(value = "userId") int userId,
+            @RequestHeader(value = "token") String token,
+            @RequestBody Object activityCheckpointRequest)
+    {
+        return tejrajQhseService.editActivityCheckpoint(userId, token, activityCheckpointRequest);
+    }
+
+    @RequestMapping(value = "/fetchUserMapping", method = RequestMethod.GET)
+    public ResponseEntity<Object> fetchUserMapping(
+            @RequestHeader(value = "userId") int userId,
+            @RequestHeader(value = "token") String token,
+            @RequestParam(value = "user_id") int user_id,
+            @RequestParam(value = "project_id") int project_id)
+    {
+        return tejrajQhseService.fetchUserMapping(userId, token, user_id, project_id);
+    }
+
+    @PostMapping(value = "/updateUserMapping")
+    public ResponseEntity<Object> updateUserMapping(
+            @RequestHeader(value = "userId") int userId,
+            @RequestHeader(value = "token") String token,
+            @RequestBody Object request)
+    {
+        return tejrajQhseService.updateUserMapping(userId, token, request);
     }
 
     //    ActivityTypeOfWorkMappingController
@@ -250,8 +286,17 @@ public class TejrajQhseController {
         return tejrajQhseService.getSafetyTbtById(userId, token, tbtId);
     }
 
+    @PostMapping(value = "/filter/tbt")
+    public ResponseEntity<Object> getTBTFilter(
+            @RequestHeader(value = "userId") Integer userId,
+            @RequestHeader(value = "token") String token,
+            @RequestBody Object filterTbtRequest)
+    {
+        return tejrajQhseService.getTBTFilter(userId, token, filterTbtRequest);
+    }
+
     @PostMapping(value = "/excel/tbt")
-    public ResponseEntity<Object> getTBTExcel(
+    public ResponseEntity<byte[]> getTBTExcel(
             @RequestHeader(value = "userId") Integer userId,
             @RequestHeader(value = "token") String token,
             @RequestBody Object filterTbtRequest)
@@ -304,13 +349,19 @@ public class TejrajQhseController {
 
     @PostMapping(value = "/safety/filter/obs")
     public ResponseEntity<Object> getObsFilter(@RequestHeader(value = "userId") Integer userId,
-                                                          @RequestHeader(value = "token") String token,
-                                                          @RequestBody Object filterObsRequest) {
+                                               @RequestHeader(value = "token") String token,
+                                               @RequestBody Object filterObsRequest) {
         return tejrajQhseService.getObsFilter(userId, token, filterObsRequest);
     }
 
-    // MASTER API
+    @PostMapping(value = "/safety/excel/obs")
+    public ResponseEntity<byte[]> getObsExcel(@RequestHeader(value = "userId") Integer userId,
+                                              @RequestHeader(value = "token") String token,
+                                              @RequestBody Object filterObsRequest){
+        return tejrajQhseService.getObsExcel(userId, token, filterObsRequest);
+    }
 
+    // MASTER API
     @GetMapping(value = "/safety/master/unsafeAct/findAll")
     public ResponseEntity<Object> findAllUnsafeAct(
             @RequestHeader(value = "userId") Integer userId,
@@ -464,9 +515,16 @@ public class TejrajQhseController {
 
     @PostMapping(value = "/safety/filter/ptw")
     public ResponseEntity<Object> getPtwFilter(@RequestHeader(value = "userId") Integer userId,
-                                                          @RequestHeader(value = "token") String token,
-                                                          @RequestBody Object filterPtwRequest) {
+                                               @RequestHeader(value = "token") String token,
+                                               @RequestBody Object filterPtwRequest) {
         return tejrajQhseService.getPtwFilter(userId, token, filterPtwRequest);
+    }
+
+    @PostMapping(value = "/safety/excel/ptw")
+    public ResponseEntity<byte[]> getPtwExcel(@RequestHeader(value = "userId") Integer userId,
+                                              @RequestHeader(value = "token") String token,
+                                              @RequestBody Object filterPtwRequest) {
+        return tejrajQhseService.getPtwExcel(userId, token, filterPtwRequest);
     }
 
     @PostMapping(value = "/safety/findObsCount")
@@ -590,15 +648,15 @@ public class TejrajQhseController {
 
     @PostMapping(value = "/safety/filter/equipment")
     public ResponseEntity<Object> getEquipmentFilter(@RequestHeader(value = "userId") Integer userId,
-                                                                      @RequestHeader(value = "token") String token,
-                                                                      @RequestBody Object filterEquipmentRequest) {
+                                                     @RequestHeader(value = "token") String token,
+                                                     @RequestBody Object filterEquipmentRequest) {
         return tejrajQhseService.getEquipmentFilter(userId, token, filterEquipmentRequest);
     }
 
     @PostMapping(value = "/safety/excel/equipment")
-    public ResponseEntity<Object> getEquipmentExcel(@RequestHeader(value = "userId") Integer userId,
-                                               @RequestHeader(value = "token") String token,
-                                               @RequestBody Object filterEquipmentRequest) {
+    public ResponseEntity<byte[]> getEquipmentExcel(@RequestHeader(value = "userId") Integer userId,
+                                                    @RequestHeader(value = "token") String token,
+                                                    @RequestBody Object filterEquipmentRequest) {
         return tejrajQhseService.getEquipmentExcel(userId,token,filterEquipmentRequest);
     }
 
@@ -680,8 +738,7 @@ public class TejrajQhseController {
     @GetMapping(value = "/getEmergencyHelpline")
     public ResponseEntity<List<Object>> getAllEmergencyHelpLine(@RequestHeader(value = "userId") Integer userId,
                                                                 @RequestHeader(value = "token") String token,
-                                                                @RequestParam(value = "projectId") int projectId)
-    {
+                                                                int projectId) {
         return tejrajQhseService.getAllEmergencyHelpLine(userId, token, projectId);
     }
 
@@ -870,8 +927,8 @@ public class TejrajQhseController {
 
     @RequestMapping(value = "/qc/filter/crfi", method = RequestMethod.POST)
     public ResponseEntity<Object> getCRFIFilter(@RequestHeader(value = "userId") int userId,
-                                               @RequestHeader(value = "token") String token,
-                                               @RequestBody Object filterCrfiRequest) {
+                                                @RequestHeader(value = "token") String token,
+                                                @RequestBody Object filterCrfiRequest) {
         return tejrajQhseService.getCRFIFilter(userId, token, filterCrfiRequest);
     }
 
@@ -917,8 +974,8 @@ public class TejrajQhseController {
 
     @RequestMapping(value = "/qc/filter/obs", method = RequestMethod.POST)
     public ResponseEntity<Object> getObsFilter(@RequestHeader(value = "userId") int userId,
-                                                      @RequestHeader(value = "token") String token,
-                                                      @RequestBody Object filterObsRequest)
+                                               @RequestHeader(value = "token") String token,
+                                               @RequestBody Object filterObsRequest)
     {
         return tejrajQhseService.getObsFilter(userId, token, filterObsRequest);
     }
@@ -931,6 +988,12 @@ public class TejrajQhseController {
     @RequestMapping(value = "/qcStages", method = RequestMethod.POST)
     public ResponseEntity<Map<String, Object>> create(@RequestParam String stageName) {
         return tejrajQhseService.create(stageName);
+    }
+
+    @RequestMapping(value = "/qcStages", method = RequestMethod.PUT)
+    public ResponseEntity<Object> update(@RequestParam String stageName,
+                                         @RequestParam int stageId) {
+        return tejrajQhseService.update(stageName,stageId);
     }
 
     // Report controller
@@ -982,7 +1045,7 @@ public class TejrajQhseController {
     }
 
     @GetMapping("/downloadMemoPdf")
-    public ResponseEntity<byte[]> downloadMemoPdf(@RequestHeader("user_id") int user_id,
+    public ResponseEntity<Object> downloadMemoPdf(@RequestHeader("user_id") int user_id,
                                                   @RequestHeader("token") String token,
                                                   @RequestParam(name = "obsId", required = false, defaultValue = "0") int obsId) {
         return tejrajQhseService.downloadMemoPdf(user_id, token, obsId);
@@ -990,7 +1053,7 @@ public class TejrajQhseController {
 
 
     @GetMapping("/downloadDebitPdf")
-    public ResponseEntity<byte[]> downloadDebitPdf(@RequestHeader("user_id") int user_id,
+    public ResponseEntity<Object> downloadDebitPdf(@RequestHeader("user_id") int user_id,
                                                    @RequestHeader("token") String token,
                                                    @RequestParam(name = "debitId", required = false, defaultValue = "0") int debitId) {
         return tejrajQhseService.downloadDebitPdf(user_id, token, debitId);
@@ -998,7 +1061,7 @@ public class TejrajQhseController {
 
 
     @GetMapping("/downloadIncidentPdf")
-    public ResponseEntity<byte[]> downloadIncidentPdf(@RequestHeader("user_id") int user_id,
+    public ResponseEntity<Object> downloadIncidentPdf(@RequestHeader("user_id") int user_id,
                                                       @RequestHeader("token") String token,
                                                       @RequestParam(name = "incidentId", required = false, defaultValue = "0") int incidentId) {
         return tejrajQhseService.downloadIncidentPdf(user_id, token, incidentId);
@@ -1055,10 +1118,18 @@ public class TejrajQhseController {
         return tejrajQhseService.downloadWorkerPdf(user_id, token, workerId, webCall);
     }
 
+    @PostMapping(value = "/filter/workers")
+    public ResponseEntity<Object> getWorkersFilter(@RequestHeader(value = "user_id") int userId,
+                                                   @RequestHeader(value = "token") String token,
+                                                   @RequestBody Object filterRequest)
+    {
+        return tejrajQhseService.getWorkersFilter(userId, token, filterRequest);
+    }
+
     @PostMapping(value = "/excel/workers")
-    public ResponseEntity<Object> getWorkersExcel(@RequestHeader(value = "user_id") int userId,
-                                             @RequestHeader(value = "token") String token,
-                                             @RequestBody Object filterRequest)
+    public ResponseEntity<byte[]> getWorkersExcel(@RequestHeader(value = "userId") int userId,
+                                                  @RequestHeader(value = "token") String token,
+                                                  @RequestBody Object filterRequest)
     {
         return tejrajQhseService.getWorkersExcel(userId, token, filterRequest);
     }
@@ -1089,8 +1160,20 @@ public class TejrajQhseController {
         return tejrajQhseService.findIncidentById(userId, token, incidentId);
     }
 
-    // Safety worker controller
+    @PostMapping(value = "/safety/filter/incident")
+    public ResponseEntity<Object> getIncidentFilter(@RequestHeader(value = "userId") Integer userId,
+                                                    @RequestHeader(value = "token") String token,
+                                                    @RequestBody Object filterIncidentRequest) {
+        return tejrajQhseService.getIncidentFilter(userId, token, filterIncidentRequest);
+    }
 
+    @PostMapping(value = "/safety/excel/incident")
+    public ResponseEntity<byte[]> getIncidentExcel(@RequestHeader(value = "userId") Integer userId,
+                                                   @RequestHeader(value = "token") String token,
+                                                   @RequestBody Object filterIncidentRequest) {
+        return tejrajQhseService.getIncidentExcel(userId, token, filterIncidentRequest);
+    }
+    // Safety worker controller
     @PostMapping(value = "/SafetyWorkers")
     public ResponseEntity<Object> saveSafetyWorkers(@RequestHeader(value = "user_id") int userId,
                                                     @RequestHeader(value = "token") String token,
@@ -1158,9 +1241,9 @@ public class TejrajQhseController {
     }
 
     @PostMapping(value = "/snag/excel")
-    public ResponseEntity<Object> getSnagExcel(@RequestHeader(value = "userId") int userId,
-                                          @RequestHeader(value = "token") String token,
-                                          @RequestBody Object filterObsRequest)
+    public ResponseEntity<byte[]> getSnagExcel(@RequestHeader(value = "userId") int userId,
+                                               @RequestHeader(value = "token") String token,
+                                               @RequestBody Object filterObsRequest)
     {
         return tejrajQhseService.getSnagExcel(userId, token, filterObsRequest);
     }
@@ -1337,6 +1420,13 @@ public class TejrajQhseController {
         return tejrajQhseService.uploadHazardChecklist(userId, file);
     }
 
+    @GetMapping(value = "/getHazardChecklist")
+    public ResponseEntity<List<Object>> getHazardChecklist(@RequestHeader(value = "userId") Integer userId,
+                                                           @RequestHeader(value = "token") String token,
+                                                           @RequestParam(value = "typeOfWorkId") int id) {
+        return tejrajQhseService.getHazardChecklist(userId, token, id);
+    }
+
     @PostMapping("/editHazardCheckpoint")
     public ResponseEntity<Object> editHazardCheckpoint(
             @RequestHeader(value = "userId") int userId,
@@ -1389,18 +1479,63 @@ public class TejrajQhseController {
         return tejrajQhseService.updateMrfi(userId, token, mrfiUpdateRequest);
     }
 
-    @RequestMapping(value = "/qc/mrfiPdfReport", method = RequestMethod.GET)
-    public ResponseEntity<byte[]> getDataForMrfiPdfReport(@RequestHeader(value = "userId") int userId,
-                                                     @RequestHeader(value = "token") String token,
-                                                     @RequestParam(value = "mrfiId", required = true) int mrfiId,
-                                                     @RequestParam(value = "webCall", defaultValue = "false", required = false) boolean webCall) {
-        return tejrajQhseService.getDataForMrfiPdfReport(userId, token, mrfiId, webCall);
+    @RequestMapping(value = "/qc/mrfi/materialTypes", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getMaterialTypes()
+    {
+        return tejrajQhseService.getMaterialTypes();
+    }
+
+    @RequestMapping(value = "/qc/addMaterial", method = RequestMethod.POST)
+    public ResponseEntity<Object> addMaterial(@RequestHeader(value = "userId") Integer userId,
+                                              @RequestHeader(value = "token") String token,
+                                              @RequestBody Object materialAddRequest)
+    {
+        return tejrajQhseService.addMaterial(userId, token, materialAddRequest);
+    }
+
+    @RequestMapping(value = "/qc/getMaterials", method = RequestMethod.GET)
+    public List<Object> getMaterials(@RequestHeader(value = "userId") Integer userId,
+                                     @RequestHeader(value = "token") String token)
+    {
+        return tejrajQhseService.getMaterials(userId, token);
+    }
+
+    @RequestMapping(value = "/qc/updateMaterial", method = RequestMethod.POST)
+    public ResponseEntity<Object> updateMaterial(@RequestHeader(value = "userId") Integer userId,
+                                                 @RequestHeader(value = "token") String token,
+                                                 @RequestBody Object materialUpdateRequest)
+    {
+        return tejrajQhseService.updateMaterial(userId, token, materialUpdateRequest);
     }
 
     @RequestMapping(value = "/user/details", method = RequestMethod.GET)
     public ResponseEntity<Object> getUserDetails(@RequestParam("user_id") int user_id,
-                                         @RequestParam("token") String token)
+                                                 @RequestParam("token") String token)
     {
         return tejrajQhseService.getUserDetails(user_id,token);
+    }
+
+    @RequestMapping(value = "qc/excel/crfi", method = RequestMethod.POST)
+    public ResponseEntity<byte[]> getCrfiExcelFilter(@RequestHeader(value = "userId") int userId,
+                                                     @RequestHeader(value = "token") String token,
+                                                     @RequestBody Object filterRequest)
+    {
+        return tejrajQhseService.getCrfiExcelFilter(userId, token, filterRequest);
+    }
+
+    @RequestMapping(value = "qc/excel/ncr", method = RequestMethod.POST)
+    public ResponseEntity<byte[]> getNCRExcelFilter(@RequestHeader(value = "userId") int userId,
+                                                    @RequestHeader(value = "token") String token,
+                                                    @RequestBody Object filterRequest)
+    {
+        return tejrajQhseService.getNCRExcelFilter(userId, token, filterRequest);
+    }
+
+    @RequestMapping(value = "qc/excel/obs", method = RequestMethod.POST)
+    public ResponseEntity<byte[]> getOBSExcelFilter(@RequestHeader(value = "userId") int userId,
+                                                    @RequestHeader(value = "token") String token,
+                                                    @RequestBody Object filterRequest)
+    {
+        return tejrajQhseService.getOBSExcelFilter(userId, token, filterRequest);
     }
 }
