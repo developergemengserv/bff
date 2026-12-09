@@ -634,9 +634,9 @@ public interface AshwinshethQhseService
 
 
     @RequestMapping(value = "/qc/filter/crfi", method = RequestMethod.POST)
-    ResponseEntity<Object> getObsFilter(@RequestHeader(value = "userId") int userId,
-                                        @RequestHeader(value = "token") String token,
-                                        @RequestBody Object filterCrfiRequest);
+    ResponseEntity<Object> getCRFIFilter(@RequestHeader(value = "userId") int userId,
+                                         @RequestHeader(value = "token") String token,
+                                         @RequestBody Object filterCrfiRequest);
 
     // QC OBS API
 
@@ -930,4 +930,41 @@ public interface AshwinshethQhseService
 
     @RequestMapping(value = "/getEquipments", method = RequestMethod.GET)
     public ResponseEntity<Map<String, Object>> getEquipments();
+
+    @PostMapping(value = "/safety/filter/obs")
+    public ResponseEntity<Object> getObsFilter(@RequestHeader(value = "userId") Integer userId,
+                                                @RequestHeader(value = "token") String token,
+                                                @RequestBody Object filterObsRequest) ;
+
+    @PostMapping(value = "/filter/tbt")
+    public ResponseEntity<Object> getTBTFilter(
+            @RequestHeader(value = "userId") Integer userId,
+            @RequestHeader(value = "token") String token,
+            @RequestBody Object filterTbtRequest);
+
+    @PostMapping(value = "/filter/workers")
+    public ResponseEntity<Object> getWorkersFilter(@RequestHeader(value = "user_id") int userId,
+                                                   @RequestHeader(value = "token") String token,
+                                                   @RequestBody Object filterRequest);
+
+    @PostMapping(value = "/safety/filter/equipment")
+    public ResponseEntity<Object> getEquipmentFilter(@RequestHeader(value = "userId") Integer userId,
+                                                     @RequestHeader(value = "token") String token,
+                                                     @RequestBody Object filterEquipmentRequest);
+
+    @PostMapping(value = "/safety/filter/ptw")
+    public ResponseEntity<Object> getPtwFilter(@RequestHeader(value = "userId") Integer userId,
+                                               @RequestHeader(value = "token") String token,
+                                               @RequestBody Object filterPtwRequest);
+
+    @PostMapping(value = "/safety/filter/incident")
+    public ResponseEntity<Object> getIncidentFilter(@RequestHeader(value = "userId") Integer userId,
+                                                    @RequestHeader(value = "token") String token,
+                                                    @RequestBody Object filterIncidentRequest);
+
+    @RequestMapping(value = "/qc/filter/obs", method = RequestMethod.POST)
+    public ResponseEntity<Object> getObsFilter(@RequestHeader(value = "userId") int userId,
+                                               @RequestHeader(value = "token") String token,
+                                               @RequestBody Object filterObsRequest);
+
 }
