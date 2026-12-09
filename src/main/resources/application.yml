@@ -66,6 +66,8 @@ springdoc:
         url: /snaggingadmin/v3/api-docs
       - name: "GH QHSE"
         url: /ghqhsebe/v3/api-docs
+      - name: "GH QHSE ADMIN"
+        url: /ghqhseadmin/v3/api-docs
 app-routes:
   routes:
     tejraj: "8081"
@@ -99,6 +101,7 @@ app-routes:
     notandasadmin: "8109"
     snaggingadmin: "8110"
     groundholding: "8111"
+    ghqhseadmin: "8112"
 
 app:
   cors:
