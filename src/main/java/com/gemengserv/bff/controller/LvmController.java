@@ -387,6 +387,13 @@ public class LvmController
         return lvmService.getProjects(departmentId,projectId);
     }
 
+    @RequestMapping(value = "/getProjects/V2", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getProjectsBySPV2(@RequestParam(value = "department_id", required = false, defaultValue = "0") int departmentId,
+                                                         @RequestParam(value = "project_id", required = false, defaultValue = "0") int projectId)
+    {
+        return lvmService.getProjectsBySPV2(departmentId,projectId);
+    }
+
     @RequestMapping(value = "/getProjectsWithProjectCode", method = RequestMethod.GET)
     public ResponseEntity<List<Object>> getProjectsWithProjectCode(@RequestParam(value = "department_id", required = false, defaultValue = "0") int departmentId,
                                                                     @RequestParam(value = "project_id", required = false, defaultValue = "0") int projectId)
@@ -535,6 +542,12 @@ public class LvmController
     public ResponseEntity<List<Object>> getProjectsByDepartmentIdsForReport(@RequestParam(value = "departmentIds") List<Long> departmentIds)
     {
         return lvmService.getProjectsByDepartmentIdsForReport(departmentIds);
+    }
+
+    @RequestMapping(value = "/getProjectsByDepartmentIdsForReport/V2", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getProjectsByDepartmentIdsForReportV2(@RequestParam(value = "departmentIds") List<Long> departmentIds)
+    {
+        return lvmService.getProjectsByDepartmentIdsForReportV2(departmentIds);
     }
 
     @RequestMapping(value = "/generateWeeklyTimesheetSummaryReports", method = RequestMethod.GET)
