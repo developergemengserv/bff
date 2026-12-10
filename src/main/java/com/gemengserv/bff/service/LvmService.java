@@ -245,19 +245,19 @@ public interface LvmService
     // Report Controller
 
     @RequestMapping(value = "/timesheetReport", method = RequestMethod.POST)
-    void exportToExcelTimesheetReport(@RequestBody Object timesheetReportRequest) throws IOException;
+    ResponseEntity<byte[]> exportToExcelTimesheetReport(@RequestBody Object timesheetReportRequest) throws IOException;
 
     @RequestMapping(value = "/getTimesheetReport", method = RequestMethod.POST)
     ResponseEntity<List<Object>> getTimesheetReport(@RequestBody Object timesheetReportRequest);
 
     @RequestMapping(value = "/leaveReport", method = RequestMethod.POST)
-    void exportToExcelLeaveReport( @RequestBody Object leaveReportRequest) throws IOException;
+    ResponseEntity<byte[]> exportToExcelLeaveReport( @RequestBody Object leaveReportRequest) throws IOException;
 
     @RequestMapping(value = "/getLeaveReport", method = RequestMethod.POST)
     ResponseEntity<List<Object>> getLeaveReport(@RequestBody Object leaveReportRequest);
 
     @RequestMapping(value = "/attendanceReport", method = RequestMethod.POST)
-    void exportToExcelAttendanceReport(@RequestBody Object timesheetReportRequest) throws IOException;
+    ResponseEntity<byte[]> exportToExcelAttendanceReport(@RequestBody Object timesheetReportRequest) throws IOException;
 
     @RequestMapping(value = "/getAttendanceReport", method = RequestMethod.POST)
     ResponseEntity<List<Object>> getAttendanceReport(@RequestBody Object timesheetReportRequest);
@@ -279,10 +279,10 @@ public interface LvmService
     void projectWiseTimesheetReport(@RequestBody Object timesheetReportRequest) throws IOException;
 
     @RequestMapping(value = "/employeeStatusReport", method = RequestMethod.POST)
-    void exportToExcelEmployeeStatusReport(@RequestBody Object employeeStatusReportRequest) throws IOException;
+    ResponseEntity<byte[]> exportToExcelEmployeeStatusReport(@RequestBody Object employeeStatusReportRequest) throws IOException;
 
     @RequestMapping(value = "/employeeDetailsReport", method = RequestMethod.POST)
-    void exportToExcelEmployeeDetailsReport(@RequestBody Object employeeDetailsReportRequest) throws IOException;
+    ResponseEntity<byte[]> exportToExcelEmployeeDetailsReport(@RequestBody Object employeeDetailsReportRequest) throws IOException;
 
     @RequestMapping(value = "/getEmployeeDetailsReport", method = RequestMethod.POST)
     ResponseEntity<List<Object>> getEmployeeDetailsReport(@RequestBody Object employeeDetailsReportRequest);
@@ -297,7 +297,7 @@ public interface LvmService
     ResponseEntity<Object> generateWeeklyTimesheetSummaryReports();
 
     @RequestMapping(value = "/overheadReport", method = RequestMethod.POST)
-    ResponseEntity<Object> exportToExcelOverheadReport(@RequestBody Object departmentWiseOverheadReportRequest) throws IOException;
+    ResponseEntity<byte[]> exportToExcelOverheadReport(@RequestBody Object departmentWiseOverheadReportRequest) throws IOException;
 
     @RequestMapping(value = "/getOverheadReport", method = RequestMethod.POST)
     ResponseEntity<List<Object>> getOverheadReport(@RequestBody Object departmentWiseOverheadReportRequest);
