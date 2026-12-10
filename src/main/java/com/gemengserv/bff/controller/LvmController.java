@@ -448,10 +448,10 @@ public class LvmController
     // Report Controller
 
     @RequestMapping(value = "/timesheetReport", method = RequestMethod.POST)
-    public void exportToExcelTimesheetReport(HttpServletResponse httpServletResponse,
+    public ResponseEntity<byte[]> exportToExcelTimesheetReport(HttpServletResponse httpServletResponse,
                                              @RequestBody Object timesheetReportRequest) throws IOException
     {
-        lvmService.exportToExcelTimesheetReport(timesheetReportRequest);
+        return lvmService.exportToExcelTimesheetReport(timesheetReportRequest);
     }
 
     @RequestMapping(value = "/getTimesheetReport", method = RequestMethod.POST)
@@ -461,10 +461,10 @@ public class LvmController
     }
 
     @RequestMapping(value = "/leaveReport", method = RequestMethod.POST)
-    public void exportToExcelLeaveReport(HttpServletResponse httpServletResponse,
+    public ResponseEntity<byte[]> exportToExcelLeaveReport(HttpServletResponse httpServletResponse,
                                          @RequestBody Object leaveReportRequest) throws IOException
     {
-        lvmService.exportToExcelLeaveReport( leaveReportRequest);
+        return lvmService.exportToExcelLeaveReport( leaveReportRequest);
     }
 
     @RequestMapping(value = "/getLeaveReport", method = RequestMethod.POST)
@@ -474,10 +474,10 @@ public class LvmController
     }
 
     @RequestMapping(value = "/attendanceReport", method = RequestMethod.POST)
-    public void exportToExcelAttendanceReport(HttpServletResponse httpServletResponse,
+    public ResponseEntity<byte[]> exportToExcelAttendanceReport(HttpServletResponse httpServletResponse,
                                               @RequestBody Object timesheetReportRequest) throws IOException
     {
-        lvmService.exportToExcelAttendanceReport( timesheetReportRequest);
+        return lvmService.exportToExcelAttendanceReport( timesheetReportRequest);
     }
 
     @RequestMapping(value = "/getAttendanceReport", method = RequestMethod.POST)
@@ -519,17 +519,17 @@ public class LvmController
     }
 
     @RequestMapping(value = "/employeeStatusReport", method = RequestMethod.POST)
-    public void exportToExcelEmployeeStatusReport(HttpServletResponse httpServletResponse,
+    public ResponseEntity<byte[]> exportToExcelEmployeeStatusReport(HttpServletResponse httpServletResponse,
                                                   @RequestBody Object employeeStatusReportRequest) throws IOException
     {
-        lvmService.exportToExcelEmployeeStatusReport( employeeStatusReportRequest);
+        return lvmService.exportToExcelEmployeeStatusReport( employeeStatusReportRequest);
     }
 
     @RequestMapping(value = "/employeeDetailsReport", method = RequestMethod.POST)
-    public void exportToExcelEmployeeDetailsReport(HttpServletResponse httpServletResponse,
+    public ResponseEntity<byte[]> exportToExcelEmployeeDetailsReport(HttpServletResponse httpServletResponse,
                                                    @RequestBody Object employeeDetailsReportRequest) throws IOException
     {
-        lvmService.exportToExcelEmployeeDetailsReport( employeeDetailsReportRequest);
+        return lvmService.exportToExcelEmployeeDetailsReport( employeeDetailsReportRequest);
     }
 
     @RequestMapping(value = "/getEmployeeDetailsReport", method = RequestMethod.POST)
@@ -557,7 +557,7 @@ public class LvmController
     }
 
     @RequestMapping(value = "/overheadReport", method = RequestMethod.POST)
-    public ResponseEntity<Object> exportToExcelOverheadReport(HttpServletResponse httpServletResponse,
+    public  ResponseEntity<byte[]> exportToExcelOverheadReport(HttpServletResponse httpServletResponse,
                                                          @RequestBody Object departmentWiseOverheadReportRequest) throws IOException
     {
         return lvmService.exportToExcelOverheadReport( departmentWiseOverheadReportRequest);
