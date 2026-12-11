@@ -688,9 +688,15 @@ public class LvmController
     @RequestMapping(value = "/getUsers/V2", method = RequestMethod.GET)
     public ResponseEntity<List<Object>> getUsersV2(@RequestParam(value = "departmentId", required = false, defaultValue = "0") int departmentId,
                                                @RequestParam(value = "userId", required = false, defaultValue = "0") int userId,
-                                               @RequestParam(value = "active", required = false, defaultValue = "1") int active)
-    {
+                                               @RequestParam(value = "active", required = false, defaultValue = "1") int active) {
         return lvmService.getUsersV2(departmentId, userId, active);
+    }
+
+    @RequestMapping(value = "/getUsers/V3", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getUsersV3(@RequestParam(value = "departmentId", required = false, defaultValue = "0") int departmentId,
+                                               @RequestParam(value = "userId", required = false, defaultValue = "0") int userId,
+                                               @RequestParam(value = "active", required = false, defaultValue = "1") int active) {
+        return lvmService.getUsersV3(departmentId, userId, active);
     }
 
     @RequestMapping(value = "/userLogout", method = RequestMethod.GET)
