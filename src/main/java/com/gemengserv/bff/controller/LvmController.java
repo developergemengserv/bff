@@ -576,7 +576,7 @@ public class LvmController
     }
 
     @RequestMapping(value = "/profitabilityReportDownload", method = RequestMethod.POST)
-    public ResponseEntity<Object> getProfitabilityReportDownload(HttpServletResponse httpServletResponse,
+    public ResponseEntity<byte[]> getProfitabilityReportDownload(HttpServletResponse httpServletResponse,
                                                                  @RequestBody Object profitabilityRequest)
     {
         return lvmService.getProfitabilityReportDownload( profitabilityRequest);

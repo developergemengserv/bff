@@ -306,7 +306,7 @@ public interface LvmService
     ResponseEntity<Object> getProfitabilityReport(@RequestBody Object profitabilityRequest);
 
     @RequestMapping(value = "/profitabilityReportDownload", method = RequestMethod.POST)
-    ResponseEntity<Object> getProfitabilityReportDownload(@RequestBody Object profitabilityRequest);
+    ResponseEntity<byte[]> getProfitabilityReportDownload(@RequestBody Object profitabilityRequest);
 
     // Timesheet Controller
 
