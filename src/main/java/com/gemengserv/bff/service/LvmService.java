@@ -368,6 +368,11 @@ public interface LvmService
                                                    @RequestParam(value = "userId", required = false, defaultValue = "0") int userId,
                                                    @RequestParam(value = "active", required = false, defaultValue = "1") int active);
 
+    @RequestMapping(value = "/getUsers/V3", method = RequestMethod.GET)
+    ResponseEntity<List<Object>> getUsersV3(@RequestParam(value = "departmentId", required = false, defaultValue = "0") int departmentId,
+                                                   @RequestParam(value = "userId", required = false, defaultValue = "0") int userId,
+                                                   @RequestParam(value = "active", required = false, defaultValue = "1") int active);
+
     @RequestMapping(value = "/userLogout", method = RequestMethod.GET)
     ResponseEntity<Object> userLogout(@RequestParam("userId") int userId, @RequestParam("platform") String platform);
 
