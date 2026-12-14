@@ -1050,5 +1050,16 @@ public interface HolysticoQhseService {
                                                                @RequestParam(value = "concretePourId", required = true) int concretePourId,
                                                                @RequestParam(value = "webCall", defaultValue = "false", required = false) boolean webCall);
 
+    @RequestMapping(value = "/qc/concretePour/cube", method = RequestMethod.POST)
+    public ResponseEntity<Object> createConcreteCube(@RequestHeader(value = "userId") Integer userId,
+                                                     @RequestHeader(value = "token") String token,
+                                                     @RequestBody Object cubeRequest);
+
+
+    @RequestMapping(value = "/qc/concretePour/cube", method = RequestMethod.GET)
+    public ResponseEntity<Object> getConcreteCubes(@RequestHeader(value = "userId") int userId,
+                                                   @RequestHeader(value = "token") String token,
+                                                   @RequestParam(value = "project_id", defaultValue = "0", required = false) int projectId,
+                                                   @RequestParam(value = "concrete_pour_transaction_id", defaultValue = "0", required = false) int transactionId);
 
 }
