@@ -794,5 +794,24 @@ public class LvmController
         return lvmService.registerUser(userRegisterRequest);
     }
 
+    @RequestMapping(value = "/getProjects/V3", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getProjectsBySpV3(@RequestParam(value = "department_id", required = false, defaultValue = "0") int departmentId,
+                                                                     @RequestParam(value = "project_id", required = false, defaultValue ="0") int projectId)
+    {
+        return lvmService.getProjectsBySpV3(departmentId, projectId);
+    }
+
+    @RequestMapping(value = "/updateOverhead/V2", method = RequestMethod.PUT)
+    public ResponseEntity<Object> updateOverheadV2(@RequestBody Object updateOverheadRequest)
+    {
+        return lvmService.updateOverheadV2(updateOverheadRequest);
+    }
+
+    @RequestMapping(value = "/getUsersByProjectAndDeptId/V2", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getUsersByProjectAndDeptIdV2(@RequestParam(value = "projectId") int projectId,
+                                                                           @RequestParam(value = "departmentId") int departmentId)
+    {
+        return lvmService.getUsersByProjectAndDeptIdV2(projectId, departmentId);
+    }
 
 }
