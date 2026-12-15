@@ -422,4 +422,16 @@ public interface LvmService
 
     @RequestMapping(value = "/registerUser", method = RequestMethod.POST)
     ResponseEntity<Object> registerUser(@RequestBody(required = false) Object userRegisterRequest);
+
+    @RequestMapping(value = "/getProjects/V3", method = RequestMethod.GET)
+    ResponseEntity<List<Object>> getProjectsBySpV3(@RequestParam(value = "department_id", required = false, defaultValue = "0") int departmentId,
+                                                          @RequestParam(value = "project_id", required = false, defaultValue ="0") int projectId);
+
+    @RequestMapping(value = "/updateOverhead/V2", method = RequestMethod.PUT)
+    ResponseEntity<Object> updateOverheadV2(@RequestBody Object updateOverheadRequest);
+
+    @RequestMapping(value = "/getUsersByProjectAndDeptId/V2", method = RequestMethod.GET)
+    ResponseEntity<List<Object>> getUsersByProjectAndDeptIdV2(@RequestParam(value = "projectId") int projectId,
+                                                                     @RequestParam(value = "departmentId") int departmentId);
+
 }
