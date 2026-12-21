@@ -814,4 +814,16 @@ public class LvmController
         return lvmService.getUsersByProjectAndDeptIdV2(projectId, departmentId);
     }
 
+    @RequestMapping(value = "/getOverhead/V2", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getOverheadV2()
+    {
+        return lvmService.getOverheadV2();
+    }
+
+    @RequestMapping(value = "/getOverheadYears", method = RequestMethod.GET)
+    public ResponseEntity<List<String>> getOverheadYears()
+    {
+        return lvmService.getOverheadYears();
+    }
+
 }
