@@ -434,4 +434,10 @@ public interface LvmService
     ResponseEntity<List<Object>> getUsersByProjectAndDeptIdV2(@RequestParam(value = "projectId") int projectId,
                                                                      @RequestParam(value = "departmentId") int departmentId);
 
+    @RequestMapping(value = "/getOverhead/V2", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getOverheadV2();
+
+    @RequestMapping(value = "/getOverheadYears", method = RequestMethod.GET)
+    public ResponseEntity<List<String>> getOverheadYears();
+
 }
