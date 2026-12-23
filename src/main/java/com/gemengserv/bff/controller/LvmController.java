@@ -826,4 +826,9 @@ public class LvmController
         return lvmService.getOverheadYears();
     }
 
+    @RequestMapping(value = "/addOverhead/V2", method = RequestMethod.POST)
+    public ResponseEntity<?> addOverheadV2(@RequestBody Object overheadRequest)
+    {
+        return lvmService.addOverheadV2(overheadRequest);
+    }
 }
