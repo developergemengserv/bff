@@ -440,4 +440,7 @@ public interface LvmService
     @RequestMapping(value = "/getOverheadYears", method = RequestMethod.GET)
     public ResponseEntity<List<String>> getOverheadYears();
 
+    @RequestMapping(value = "/addOverhead/V2", method = RequestMethod.POST)
+    public ResponseEntity<?> addOverheadV2(@RequestBody Object overheadRequest);
+
 }
