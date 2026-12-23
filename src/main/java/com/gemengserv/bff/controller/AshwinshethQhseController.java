@@ -1399,5 +1399,12 @@ public class AshwinshethQhseController {
         return ashwinshethQhseService.getObsFilter(userId, token, filterObsRequest);
     }
 
+    @RequestMapping(value = "/addEQPTWChecklist", consumes = "multipart/form-data", method = RequestMethod.POST)
+    @ResponseBody // Make sure this is present if you aren't using @RestController
+    public Map<String, Object> addEQPTWChecklist(@RequestParam(value = "userId") int userId,
+                                            @RequestPart(value = "file") MultipartFile file)
+    {
+        return ashwinshethQhseService.addEQPTWChecklist(userId, file);
+    }
 }
 
