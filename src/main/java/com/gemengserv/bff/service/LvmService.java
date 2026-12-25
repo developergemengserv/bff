@@ -443,4 +443,10 @@ public interface LvmService
     @RequestMapping(value = "/addOverhead/V2", method = RequestMethod.POST)
     public ResponseEntity<?> addOverheadV2(@RequestBody Object overheadRequest);
 
+    @RequestMapping(value = "/getProjectsWithProjectCode/V2", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getProjectsWithProjectCodeV2(@RequestParam(value = "department_id", required = false, defaultValue = "0") int departmentId,
+                                                                     @RequestParam(value = "project_id", required = false, defaultValue = "0") int projectId);
+
+    @RequestMapping(value = "/getClients/V2", method = RequestMethod.GET)
+    public ResponseEntity<List<Object>> getClientsV2(@RequestParam(value = "client_id", required = false, defaultValue = "0") int clientId);
 }
