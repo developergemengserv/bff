@@ -1382,4 +1382,14 @@ public class GHQhseController {
                                                           @RequestParam(value = "webCall", defaultValue = "false", required = false) boolean webCall) {
         return ghQhseService.getDataForMrfiPdfReport(userId, token, mrfiId, webCall);
     }
+
+    @RequestMapping(value = "/safety/tpi", method = RequestMethod.POST)
+    public ResponseEntity<Object> createSafetyTpi(
+            @RequestHeader(value = "userId") Integer userId,
+            @RequestHeader(value = "token") String token,
+            @RequestBody Object safetyTPIRequest)
+    {
+        return ghQhseService.createSafetyTpi(userId, token, safetyTPIRequest);
+    }
+
 }

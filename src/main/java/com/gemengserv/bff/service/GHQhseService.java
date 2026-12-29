@@ -1023,4 +1023,10 @@ public interface GHQhseService {
                                                           @RequestHeader(value = "token") String token,
                                                           @RequestParam(value = "mrfiId", required = true) int mrfiId,
                                                           @RequestParam(value = "webCall", defaultValue = "false", required = false) boolean webCall);
+
+    @RequestMapping(value = "/safety/tpi", method = RequestMethod.POST)
+    public ResponseEntity<Object> createSafetyTpi(
+            @RequestHeader(value = "userId") Integer userId,
+            @RequestHeader(value = "token") String token,
+            @RequestBody Object safetyTPIRequest);
 }
