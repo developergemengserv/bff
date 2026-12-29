@@ -95,6 +95,10 @@ public interface LvmService
     @RequestMapping(value = "/addLeave", method = RequestMethod.POST)
     ResponseEntity<Object> addLeave(@RequestBody Object leaveRequest);
 
+    @PostMapping(value = "/uploadLeaveBalance", consumes = "multipart/form-data")
+    public ResponseEntity<Object> uploadLeaveBalance(@RequestPart(value = "file") MultipartFile file,
+                                                      @RequestParam(value = "userId") int userId);
+
     @RequestMapping(value = "/getLeave", method = RequestMethod.GET)
     ResponseEntity<List<Object>> getLeave(@RequestParam(required = false, defaultValue = "0") long userId,
                                           @RequestParam(required = false, defaultValue = "0") long superiorId,

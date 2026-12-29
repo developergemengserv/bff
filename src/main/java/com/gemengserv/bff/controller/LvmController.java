@@ -169,6 +169,12 @@ public class LvmController
         return lvmService.addLeave(leaveRequest);
     }
 
+    @PostMapping(value = "/uploadLeaveBalance", consumes = "multipart/form-data")
+    public ResponseEntity<Object> uploadLeaveBalance(@RequestPart(value = "file") MultipartFile file,
+                                                 @RequestParam(value = "userId") int userId){
+        return lvmService.uploadLeaveBalance(file, userId);
+    }
+
     @RequestMapping(value = "/getLeave", method = RequestMethod.GET)
     public ResponseEntity<List<Object>> getLeave(@RequestParam(required = false, defaultValue = "0") long userId,
                                                  @RequestParam(required = false, defaultValue = "0") long superiorId,
