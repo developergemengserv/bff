@@ -1392,6 +1392,13 @@ public class GHQhseController {
         return ghQhseService.createSafetyTpi(userId, token, safetyTPIRequest);
     }
 
+    @RequestMapping(value = "/safety/filter/tpi", method = RequestMethod.POST)
+    public ResponseEntity<Object> getSafetyTpiFilter(@RequestHeader(value = "userId") int userId,
+                                                     @RequestHeader(value = "token") String token,
+                                                     @RequestBody Object safetyTPIFilterRequest){
+        return ghQhseService.getSafetyTpiFilter(userId, token, safetyTPIFilterRequest);
+    }
+
     @RequestMapping(value = "/safety/addManHrs", method = RequestMethod.POST)
     public ResponseEntity<Object> createSafeManHrs(
             @RequestHeader(value = "userId") Integer userId,
