@@ -1029,4 +1029,16 @@ public interface GHQhseService {
             @RequestHeader(value = "userId") Integer userId,
             @RequestHeader(value = "token") String token,
             @RequestBody Object safetyTPIRequest);
+
+    @RequestMapping(value = "/safety/addManHrs", method = RequestMethod.POST)
+    public ResponseEntity<Object> createSafeManHrs(
+            @RequestHeader(value = "userId") Integer userId,
+            @RequestHeader(value = "token") String token,
+            @RequestBody Object safeManHrsRequest);
+
+    @RequestMapping(value = "/safety/filterManHours", method = RequestMethod.POST)
+    public ResponseEntity<Object> filterSafeManHrs(@RequestHeader(value = "userId") int userId,
+                                                   @RequestHeader(value = "token") String token,
+                                                   @RequestBody Object request);
+
 }
